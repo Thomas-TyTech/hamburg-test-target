@@ -1,144 +1,101 @@
-# Hamburg Test Target
+# Math Utility Library
 
-A simple utility library providing basic math operations and string utilities for testing and development purposes.
+A simple utility library providing basic math operations for TypeScript and JavaScript projects.
 
 ## Installation
 
 ```bash
-npm install hamburg-test-target
+npm install
 ```
 
 ## Usage
 
-This library provides both math and string utility functions that you can import and use in your TypeScript/JavaScript projects.
+This library provides three core math functions that you can import and use in your projects.
 
-### Math Operations
-
-The main math functions are available from the root of the package:
+### Importing Functions
 
 ```typescript
-import { add, subtract, multiply } from 'hamburg-test-target';
-
-// Addition
-const sum = add(2, 3);
-console.log(sum); // 5
-
-// Subtraction
-const difference = subtract(10, 4);
-console.log(difference); // 6
-
-// Multiplication
-const product = multiply(3, 7);
-console.log(product); // 21
+import { add, subtract, multiply } from './index.js';
 ```
 
-### String Utilities
+### Basic Operations
 
-String utility functions are available from the `src/strings` module:
+#### Addition
+```typescript
+const result = add(5, 3);
+console.log(result); // 8
+```
+
+#### Subtraction
+```typescript
+const result = subtract(10, 4);
+console.log(result); // 6
+```
+
+#### Multiplication
+```typescript
+const result = multiply(6, 7);
+console.log(result); // 42
+```
+
+### Example Usage
 
 ```typescript
-import { reverse, camelToKebab } from 'hamburg-test-target/src/strings';
+import { add, subtract, multiply } from './index.js';
 
-// Reverse a string
-const reversed = reverse("hello");
-console.log(reversed); // "olleh"
+// Calculate the area of a rectangle
+const width = 8;
+const height = 5;
+const area = multiply(width, height);
+console.log(`Area: ${area} square units`); // Area: 40 square units
 
-// Convert camelCase to kebab-case
-const kebabCase = camelToKebab("myVariableName");
-console.log(kebabCase); // "my-variable-name"
+// Calculate a total with tax
+const subtotal = add(100, 50);
+const tax = multiply(subtotal, 0.08);
+const total = add(subtotal, tax);
+console.log(`Total with tax: $${total}`); // Total with tax: $162
+
+// Calculate change
+const payment = 200;
+const change = subtract(payment, total);
+console.log(`Change: $${change}`); // Change: $38
 ```
 
 ## API Reference
 
-### Math Functions
-
-#### `add(a: number, b: number): number`
+### `add(a: number, b: number): number`
 Returns the sum of two numbers.
 
-- **Parameters:**
-  - `a` (number): The first number
-  - `b` (number): The second number
-- **Returns:** The sum of `a` and `b`
+**Parameters:**
+- `a` (number): The first number
+- `b` (number): The second number
 
-#### `subtract(a: number, b: number): number`
+**Returns:** The sum of a and b
+
+### `subtract(a: number, b: number): number`
 Returns the difference between two numbers.
 
-- **Parameters:**
-  - `a` (number): The number to subtract from
-  - `b` (number): The number to subtract
-- **Returns:** The difference of `a` minus `b`
+**Parameters:**
+- `a` (number): The number to subtract from
+- `b` (number): The number to subtract
 
-#### `multiply(a: number, b: number): number`
+**Returns:** The difference of a minus b
+
+### `multiply(a: number, b: number): number`
 Returns the product of two numbers.
 
-- **Parameters:**
-  - `a` (number): The first number
-  - `b` (number): The second number
-- **Returns:** The product of `a` and `b`
+**Parameters:**
+- `a` (number): The first number
+- `b` (number): The second number
 
-### String Functions
+**Returns:** The product of a and b
 
-#### `reverse(str: string): string`
-Reverses the characters in a string.
+## Running Tests
 
-- **Parameters:**
-  - `str` (string): The string to reverse
-- **Returns:** The reversed string
-
-#### `camelToKebab(str: string): string`
-Converts camelCase strings to kebab-case.
-
-- **Parameters:**
-  - `str` (string): The camelCase string to convert
-- **Returns:** The kebab-case string
-
-## Development
-
-### Running Tests
+To run the test suite:
 
 ```bash
 npm test
 ```
 
-This will run all tests for both math operations and string utilities using Node.js built-in test runner.
-
-### Linting
-
-```bash
-npm run lint
-```
-
-## Examples
-
-Here are some practical examples of using the library:
-
-```typescript
-import { add, subtract, multiply } from 'hamburg-test-target';
-import { reverse, camelToKebab } from 'hamburg-test-target/src/strings';
-
-// Calculate the area of a rectangle
-const width = 5;
-const height = 3;
-const area = multiply(width, height);
-console.log(`Area: ${area} square units`); // Area: 15 square units
-
-// Calculate a running total
-let total = 0;
-total = add(total, 10);
-total = add(total, 25);
-total = subtract(total, 5);
-console.log(`Final total: ${total}`); // Final total: 30
-
-// Process strings
-const userInput = "userName";
-const apiEndpoint = camelToKebab(userInput);
-console.log(`/api/${apiEndpoint}`); // /api/user-name
-
-const message = "Hello World";
-const secretMessage = reverse(message);
-console.log(secretMessage); // dlroW olleH
-```
-
-## License
-
-This package is intended for testing and development purposes.
+This will run all tests using Node.js built-in test runner and verify that all math operations work correctly.
