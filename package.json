@@ -1,0 +1,10 @@
+{
+  "name": "hamburg-test-target",
+  "version": "1.0.0",
+  "description": "Test target for Hamburg orchestrator",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "echo 'lint ok'"
+  }
+}
