@@ -26,7 +26,7 @@ describe("math", () => {
       () => divide(10, 0),
       {
         name: "Error",
-        message: "Cannot divide by zero",
+        message: "Division by zero",
       }
     );
   });
